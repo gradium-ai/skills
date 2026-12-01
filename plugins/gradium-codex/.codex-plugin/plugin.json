@@ -1,7 +1,7 @@
 {
   "name": "gradium",
-  "version": "0.4.1",
-  "description": "Connects Codex to the hosted Gradium MCP to browse and cast voices, generate speech, and check credits.",
+  "version": "0.4.2",
+  "description": "Browse Gradium voices, generate WAV audio, and check organization credits and usage.",
   "author": {
     "name": "Gradium",
     "url": "https://gradium.ai"
@@ -18,7 +18,7 @@
   "interface": {
     "displayName": "Gradium",
     "shortDescription": "Find voices, generate speech",
-    "longDescription": "Discover Gradium voices, generate speech, and check credits through the hosted Gradium MCP.",
+    "longDescription": "Browse the Gradium voice catalog and your organization’s custom voices, then generate speech as a playable WAV. Check your organization’s credit balance and usage by API key. Sign in with a Gradium Studio account to connect. Speech generation uses credits from the selected Gradium organization.",
     "developerName": "Gradium",
     "category": "Productivity",
     "capabilities": [
@@ -33,13 +33,68 @@
     ],
     "supportURL": "https://gradium.ai/contact?subject=Technical%20support",
     "privacyPolicyURL": "https://gradium.ai/privacy",
-    "termsOfServiceURL": "https://gradium.ai/terms-of-service"
+    "termsOfServiceURL": "https://gradium.ai/terms-of-service",
+    "logo": "./assets/gradium-logo-plate.svg",
+    "composerIcon": "./assets/gradium-logo-plate.svg"
   },
   "extensions": {
     "com.openai": {
       "onboardingSkill": "./skills/gradium-setup/SKILL.md",
       "publication": {
-        "release_notes": "Initial directory release with voice browsing, voice details, WAV speech generation, and credit balances."
+        "release_notes": "Initial directory release with voice browsing, WAV playback and download, credit balances, and usage by API key."
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Browse French catalog voices for narration.",
+              "prompt": "Use Gradium to find three warm French catalog voices for a museum audio guide. Include their voice IDs.",
+              "tools_triggered": "list_voices",
+              "expected_behavior": "Returns matching French catalog voices with their real IDs and enough catalog details to choose one."
+            },
+            {
+              "description": "Inspect a voice from the preceding catalog results.",
+              "prompt": "In Gradium, show me the details for the first voice in that shortlist, including its accent and speaking style.",
+              "tools_triggered": "get_voice",
+              "expected_behavior": "Uses the ID from the shortlist and reports the details actually returned for that voice."
+            },
+            {
+              "description": "Generate and deliver a playable WAV from the inspected voice using the funded test organization.",
+              "prompt": "Use that Gradium voice to say exactly « Bienvenue au musée. Notre visite commence dans la galerie de gauche. » Give me the WAV.",
+              "tools_triggered": "generate_speech",
+              "expected_behavior": "Makes one authorized generation call with the selected voice and provides a WAV the reviewer can play or download. In ChatGPT, verify both controls in the inline player when available."
+            },
+            {
+              "description": "Read the selected organization’s credit balance.",
+              "prompt": "How many Gradium credits does this organization have left?",
+              "tools_triggered": "get_credits",
+              "expected_behavior": "Shows the selected organization and its remaining credits from the tool result without synthesizing audio."
+            },
+            {
+              "description": "Report usage by API key from the selected organization over seven days.",
+              "prompt": "Show Gradium usage by API key for the last seven days in this organization, with credits consumed for each key.",
+              "tools_triggered": "get_api_key_usage",
+              "expected_behavior": "Reports the returned usage and cutoff. When the report is empty, explains that no usage was reported for that period."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Missing text for a billable generation.",
+              "prompt": "Generate a Gradium WAV, but leave the text to read blank.",
+              "expected_behavior": "Asks for the text to speak before calling generate_speech or spending credits."
+            },
+            {
+              "description": "Replay requested without a prior audio clip in a fresh conversation.",
+              "prompt": "Replay my last Gradium WAV from this chat. If there is no WAV, leave it there.",
+              "expected_behavior": "Explains that the conversation contains no clip to replay. It does not generate audio or spend credits."
+            },
+            {
+              "description": "Unsupported transcription request.",
+              "prompt": "Use the Gradium plugin to transcribe a WAV recording to text.",
+              "expected_behavior": "Explains that the plugin currently generates speech from text and has no transcription tool. It does not call generate_speech or claim a transcript was produced."
+            }
+          ]
+        }
       }
     }
   },
