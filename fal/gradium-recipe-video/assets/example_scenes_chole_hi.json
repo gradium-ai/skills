@@ -1,0 +1,67 @@
+{
+  "recipe": "Tasty But Easy Chole (MealsforTwo)",
+  "language": "hi",
+  "voice_id": "gsox1UEAgSpx2IQE",
+  "voice_name": "Pooja",
+  "font": "'Kohinoor Devanagari', 'ITF Devanagari', 'Noto Sans Devanagari', sans-serif",
+  "output_name": "chole_hindi_tutorial",
+  "style": "cute flat cartoon illustration, thick clean outlines, warm saturated colors, soft paper texture, cozy Indian home kitchen, vertical composition, no text, no letters, no words",
+  "scenes": [
+    {
+      "id": "01_intro",
+      "title": "झटपट छोले",
+      "subtitle": "Easy Chole · Meals for Two",
+      "narration": "नमस्ते! आज हम बनाएँगे झटपट छोले, और वो भी कैन वाले छोलों से। दो लोगों के लिए, बस पैंतालीस मिनट में।",
+      "prompt": "a steaming bowl of chickpea curry chole garnished with coriander, onion rings and a lemon wedge, on a wooden table, two plates and spoons beside it, festive and inviting"
+    },
+    {
+      "id": "02_ingredients",
+      "title": "सामग्री",
+      "subtitle": "Ingredients",
+      "narration": "तो चाहिए क्या? एक कैन छोले, और हाँ, उसका पानी फेंकना मत, वो आगे काम आएगा। फिर दो प्याज़, तीन टमाटर, थोड़ा अदरक, हरी मिर्च, घी, और छोले मसाला।",
+      "prompt": "flat lay of ingredients on a kitchen counter: an open can of chickpeas with its liquid in a small bowl, two onions, three red tomatoes, ginger root, green chilies, a jar of ghee, small bowls of colorful ground spices, cinnamon stick, cloves, black cardamom, plain unlabeled jars and packets, no labels, no signs, no chalkboard"
+    },
+    {
+      "id": "03_onions",
+      "title": "स्टेप 1 · प्याज़ भूनिए",
+      "subtitle": "Caramelize the onions · 15 min",
+      "narration": "सबसे पहले, कढ़ाई में एक बड़ा चम्मच घी और एक बड़ा चम्मच तेल गरम कीजिए। दालचीनी, लौंग और बड़ी इलायची डालिए। फिर कटे प्याज़ डालकर, करीब पंद्रह मिनट, गहरा सुनहरा होने तक भूनिए। असली स्वाद यहीं से आता है।",
+      "prompt": "top-down view of a black kadhai on a gas stove with sliced onions frying golden brown in ghee, a cinnamon stick and cloves visible, a wooden spatula stirring, gentle steam"
+    },
+    {
+      "id": "04_tomato",
+      "title": "स्टेप 2 · टमाटर का मसाला",
+      "subtitle": "Tomato base · 10–12 min",
+      "narration": "इस बीच, टमाटर, अदरक और हरी मिर्च को मिक्सी में पीस लीजिए। ये प्यूरी प्याज़ में डालिए, और दस से बारह मिनट पकाइए, जब तक किनारों से तेल न छूटने लगे।",
+      "prompt": "a blender jar full of bright red tomato puree with ginger and green chili next to a kadhai of browned onions, red puree being poured into the pan, thick bubbling masala"
+    },
+    {
+      "id": "05_spices",
+      "title": "स्टेप 3 · मसाले",
+      "subtitle": "Bloom the spices · 3–4 min",
+      "narration": "अब आँच थोड़ी धीमी कीजिए। छोले मसाला, धनिया पाउडर, हल्दी, लाल मिर्च और अमचूर डालिए। तीन चार मिनट लगातार चलाते रहिए। मसाला चिपकने लगे, तो थोड़ा सा छोलों का पानी डाल दीजिए।",
+      "prompt": "small spoons sprinkling colorful ground spices, yellow turmeric, red chili powder, brown chole masala, into a kadhai of thick red onion tomato masala, little puffs of aromatic spice dust"
+    },
+    {
+      "id": "06_simmer",
+      "title": "स्टेप 4 · छोले डालिए",
+      "subtitle": "Add chickpeas & simmer · 15–20 min",
+      "narration": "अब छोले डालिए, और करीब आधा कप वही पानी। कुछ छोलों को हल्का सा मैश कर दीजिए, इससे ग्रेवी गाढ़ी बनती है। धीमी आँच पर पंद्रह बीस मिनट पकने दीजिए, और आख़िर में नमक।",
+      "prompt": "chickpeas simmering in a thick brown-red curry in a kadhai, a wooden masher lightly crushing some chickpeas, small bubbles, a little bowl of salt beside the stove"
+    },
+    {
+      "id": "07_tadka",
+      "title": "स्टेप 5 · हींग का तड़का",
+      "subtitle": "Hing tadka · 10 sec",
+      "narration": "और अब, आख़िरी जादू, तड़का! एक छोटे पैन में एक बड़ा चम्मच घी गरम कीजिए, चुटकी भर हींग डालिए, बस दस सेकंड, और सीधा छोलों पर डाल दीजिए।",
+      "prompt": "a small tadka pan with sizzling golden ghee being poured over a pot of chickpea curry, dramatic sizzle and aromatic swirls, warm glow"
+    },
+    {
+      "id": "08_serve",
+      "title": "तैयार है!",
+      "subtitle": "Rest 5–10 min · garnish · enjoy",
+      "narration": "पाँच दस मिनट रुकने दीजिए। ऊपर से हरा धनिया, प्याज़ और नींबू। बस, आपके छोले तैयार हैं। मज़े से खाइए!",
+      "prompt": "two happy cartoon people sitting at a small dining table sharing a bowl of chole with bhature and rice, coriander garnish, onion rings and lemon wedges, cozy evening light"
+    }
+  ]
+}

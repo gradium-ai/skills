@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gradium Recipe Video"
+  short_description: "Turn a recipe into a narrated cartoon cooking video in Hindi or any Gradium language"
+  default_prompt: "Use $gradium-recipe-video to turn my recipe into a short vertical cooking video: pick a Gradium voice through the Gradium MCP, write a spoken script, voice each step, draw a cartoon picture per step on fal, and assemble it with captions."
