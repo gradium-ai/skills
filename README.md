@@ -197,6 +197,17 @@ graded render, entirely through the bundled script. Details in
 The portrait is synthetic and Callum is fictional. MiniMax renders one
 generation of up to 14.8 seconds, which is why this clip is short.
 
+### Recipe video
+
+One video made with `gradium-recipe-video`: butter chicken for two, in Hindi,
+voiced by Pooja through Gradium with a cartoon picture per step from FLUX
+schnell. Click the poster to play. Details in
+[examples/gradium-recipe-video/](examples/gradium-recipe-video/).
+
+| Butter chicken, Hindi (94 s) |
+| --- |
+| [![A cartoon bowl of butter chicken with the Hindi title बटर चिकन](examples/gradium-recipe-video/butter-chicken-hindi.jpg)](examples/gradium-recipe-video/butter-chicken-hindi.mp4) |
+
 ## Run the scripts without an agent
 
 ```bash
