@@ -38,6 +38,12 @@ grade = load("grade", "pruna/gradium-pruna-video/scripts/grade_render.py")
 validator = load("validator", "scripts/validate_repo.py")
 orch = load("orchestrator", "live-avatar/heygen/gradium-heygen-live-avatar/scripts/orchestrator.py")
 mm = load("minimax", "fal/gradium-minimax-designed-avatar/scripts/minimax_avatar.py")
+rv_img = load("rv_images", "fal/gradium-recipe-video/scripts/generate_images.py")
+rv_imp = load("rv_import", "fal/gradium-recipe-video/scripts/import_audio.py")
+rv_api = load("rv_tts_api", "fal/gradium-recipe-video/scripts/tts_api.py")
+rv_asm = load("rv_assemble", "fal/gradium-recipe-video/scripts/assemble.py")
+rv_prev = load("rv_preview", "fal/gradium-recipe-video/scripts/preview.py")
+rv_stt = load("rv_stt", "fal/gradium-recipe-video/scripts/stt_check.py")
 
 
 def response(body=b"", status=200, location=None, data=None):
@@ -653,6 +659,147 @@ class MinimaxAvatar(unittest.TestCase):
              patch.object(mm.requests, "delete", return_value=response(status=404)) as delete:
             self.assertEqual(mm.main(), 0)  # already gone counts as discarded
         self.assertEqual(delete.call_args.kwargs["headers"], {"x-api-key": "test-only"})
+
+
+
+
+class RecipeVideo(unittest.TestCase):
+    """Recipe -> Gradium MCP speech + fal FLUX images -> captioned video, with every provider faked."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.project = Path(tmp.name)
+        self.cfg = {"voice_id": "gsox1UEAgSpx2IQE", "style": "flat cartoon, no text", "seed": 7,
+                    "scenes": [{"id": "01_intro", "narration": "नमस्ते!", "prompt": "a bowl of chole"},
+                               {"id": "02_onions", "narration": "प्याज़ भूनिए।", "prompt": "onions",
+                                "seed": 99}]}
+        (self.project / "scenes.json").write_text(json.dumps(self.cfg, ensure_ascii=False), encoding="utf-8")
+        for target, kwargs in [
+            ("requests.sessions.Session.send", {"side_effect": AssertionError("network forbidden")}),
+            ("sys.stdout", {"new": io.StringIO()}),
+            ("sys.stderr", {"new": io.StringIO()}),
+        ]:
+            p = patch(target, **kwargs); p.start(); self.addCleanup(p.stop)
+
+    def run_images(self, *argv, url="https://v3.fal.media/files/img.jpg"):
+        with patch.dict(os.environ, {FKEY: "test-only"}), \
+             patch("sys.argv", ["img", str(self.project), *argv]), \
+             patch.object(rv_img.requests, "post",
+                          side_effect=lambda u, **kw: response(data={"images": [{"url": url}]})) as post, \
+             patch.object(rv_img.requests, "get", side_effect=lambda u, **kw: response(b"JPEG")) as get:
+            code = rv_img.main()
+        return code, post, get
+
+    def test_images_use_the_style_and_seeds_and_download_without_a_key(self):
+        code, post, get = self.run_images()
+        self.assertEqual(code, 0)
+        self.assertTrue(all(c.args[0] == "https://fal.run/fal-ai/flux/schnell" for c in post.call_args_list))
+        bodies = [c.kwargs["json"] for c in post.call_args_list]
+        self.assertEqual(sorted(b["seed"] for b in bodies), [7, 99])  # global seed, then the override
+        self.assertTrue(all(b["prompt"].endswith("flat cartoon, no text") for b in bodies))
+        self.assertTrue(all(c.kwargs["headers"]["Authorization"] == "Key test-only" for c in post.call_args_list))
+        self.assertTrue(all("headers" not in c.kwargs for c in get.call_args_list))
+        self.assertEqual(sorted(p.name for p in (self.project / "build" / "img").iterdir()),
+                         ["01_intro.jpg", "02_onions.jpg"])
+
+    def test_images_skip_finished_scenes_and_force_one(self):
+        self.run_images()
+        code, post, _ = self.run_images()
+        self.assertEqual((code, post.call_count), (0, 0))
+        code, post, _ = self.run_images("--force", "02_onions")
+        self.assertEqual((code, post.call_count), (0, 1))
+        self.assertEqual(post.call_args.kwargs["json"]["seed"], 99)
+
+    def test_images_refuse_plain_http_downloads_and_need_a_key(self):
+        code, _, get = self.run_images(url="http://v3.fal.media/files/img.jpg")
+        self.assertEqual(code, 1)
+        get.assert_not_called()
+        with patch.dict(os.environ, {}, clear=True), patch("sys.argv", ["img", str(self.project)]):
+            self.assertEqual(rv_img.main(), 1)
+
+    def test_import_fixes_the_mcp_streamed_wav_header(self):
+        # The Gradium MCP streams WAVs with 0xFFFFFFFF RIFF and data sizes.
+        src = self.project / "mcp-gradium-blob.wav"
+        b = io.BytesIO()
+        with wave.open(b, "wb") as w:
+            w.setparams((1, 2, 48000, 0, "NONE", "not compressed"))
+            w.writeframes(b"\x01\x00" * 48000 * 2)  # 2 seconds
+        raw = bytearray(b.getvalue())
+        raw[4:8] = raw[40:44] = b"\xff\xff\xff\xff"
+        src.write_bytes(bytes(raw))
+        self.assertGreater(rv_asm.wav_seconds(src), 1.9)  # the guard reads the bytes present ...
+        self.assertLess(rv_asm.wav_seconds(src), 2.1)     # ... not the 12-hour header
+        with patch("sys.argv", ["imp", str(self.project), "01_intro", str(src)]):
+            self.assertEqual(rv_imp.main(), 0)
+        out = self.project / "build" / "audio" / "01_intro.wav"
+        with wave.open(str(out)) as w:
+            self.assertAlmostEqual(w.getnframes() / w.getframerate(), 2.0, places=2)
+
+    def test_import_rejects_files_that_are_not_audio(self):
+        bad = self.project / "bad.wav"
+        bad.write_bytes(b"not audio at all")
+        with patch("sys.argv", ["imp", str(self.project), "01_intro", str(bad)]):
+            self.assertEqual(rv_imp.main(), 1)
+        self.assertFalse((self.project / "build" / "audio" / "01_intro.wav").exists())
+
+    def streamed_wav(self, seconds=1):
+        b = io.BytesIO()
+        with wave.open(b, "wb") as w:
+            w.setparams((1, 2, 24000, 0, "NONE", "not compressed"))
+            w.writeframes(b"\x01\x00" * 24000 * seconds)
+        raw = bytearray(b.getvalue())
+        raw[4:8] = raw[40:44] = b"\xff\xff\xff\xff"
+        return bytes(raw)
+
+    def test_api_fallback_voices_with_the_scene_voice_and_repairs_the_wav(self):
+        with patch.dict(os.environ, {KEY: "test-only"}), \
+             patch("sys.argv", ["api", str(self.project), "--only", "01_intro"]), \
+             patch.object(rv_api.requests, "post", return_value=response(self.streamed_wav())) as post:
+            self.assertEqual(rv_api.main(), 0)
+        self.assertEqual(post.call_count, 1)  # --only: the audition scene alone
+        self.assertEqual(post.call_args.args[0], "https://api.gradium.ai/api/post/speech/tts")
+        self.assertEqual(post.call_args.kwargs["headers"], {"x-api-key": "test-only"})
+        self.assertEqual(post.call_args.kwargs["json"]["voice_id"], "gsox1UEAgSpx2IQE")
+        with wave.open(str(self.project / "build" / "audio" / "01_intro.wav")) as w:
+            self.assertAlmostEqual(w.getnframes() / w.getframerate(), 1.0, places=2)
+        with patch.dict(os.environ, {KEY: "test-only"}), patch("sys.argv", ["api", str(self.project)]), \
+             patch.object(rv_api.requests, "post", return_value=response(self.streamed_wav())) as post:
+            self.assertEqual(rv_api.main(), 0)
+        self.assertEqual(post.call_count, 1)  # the finished scene is skipped
+
+    def test_api_fallback_needs_a_key_and_reports_failures(self):
+        with patch.dict(os.environ, {}, clear=True), patch("sys.argv", ["api", str(self.project)]):
+            self.assertEqual(rv_api.main(), 1)
+        with patch.dict(os.environ, {KEY: "test-only"}), patch("sys.argv", ["api", str(self.project)]), \
+             patch.object(rv_api.requests, "post", return_value=response(b"no credits", status=402)):
+            self.assertEqual(rv_api.main(), 1)
+        self.assertFalse((self.project / "build" / "audio" / "01_intro.wav").exists())
+
+    def test_captions_split_at_sentences_then_commas(self):
+        text = ("सबसे पहले, कढ़ाई में एक बड़ा चम्मच घी और एक बड़ा चम्मच तेल गरम कीजिए। "
+                "दालचीनी और लौंग डालिए। मज़े से खाइए!")
+        caps = rv_asm.chunks(text)
+        self.assertEqual(caps[-2:], ["दालचीनी और लौंग डालिए।", "मज़े से खाइए!"])
+        self.assertTrue(all(len(c) <= 46 or "," not in c for c in caps))
+        self.assertEqual(" ".join(caps), text)
+        self.assertEqual(rv_asm.chunks("Fry the onions. Add salt!"), ["Fry the onions.", "Add salt!"])
+
+    def test_caption_times_are_proportional_and_hold_to_the_end(self):
+        spans = rv_asm.caption_times(["aaaa", "aa", "aa"], 8.0, 8.6)
+        self.assertEqual(spans[0], (0.0, 4.0))
+        self.assertAlmostEqual(spans[1][0], 4.0)
+        self.assertEqual(spans[-1][1], 8.6)
+
+    def test_preview_grid_fits_every_scene(self):
+        cols, lay = rv_prev.layout(9, 288, 504)
+        self.assertEqual(cols, 5)
+        self.assertEqual(len(lay.split("|")), 9)
+        self.assertEqual(lay.split("|")[-1], "864_504")
+        self.assertEqual(rv_prev.mid_times([10.0, 5.0]), [4.0, 12.0])
+
+    def test_stt_check_sends_the_language(self):
+        self.assertEqual(rv_stt.stt_config("hi")["language"], "hi")
 
 
 if __name__ == "__main__":

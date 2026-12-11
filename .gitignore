@@ -12,6 +12,7 @@ outputs/
 *.mp4
 !examples/pruna-designed-avatar/*.mp4
 !examples/minimax-designed-avatar/*.mp4
+!examples/gradium-recipe-video/*.mp4
 portrait.*
 voice-audition.*
 avatar.local.*
