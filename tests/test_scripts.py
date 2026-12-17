@@ -808,14 +808,15 @@ class RecipeVideo(unittest.TestCase):
             return {level for level, _ in fd_lint.check_line(text)}
 
         for bad in ("[[oh]] hello there", "then,[[oh wow]][[yes]] it broke", "[laughter:2] funny",
-                    "[sad:highest] no", "[excited+++] wow", "fine **word here"):
+                    "[sad:highest] no", "[sad:low] no", "fine **word here"):
             self.assertIn("error", levels(bad), bad)
         self.assertEqual(levels("[surprised] Wait, you can hear me?"), set())
         self.assertEqual(levels("[Happy] yes"), {"warning"})
 
     def test_full_duplex_fix_repairs_what_is_safe(self):
         self.assertEqual(fd_lint.fix_text("[[oh]] hello there"), "hello there")
-        self.assertEqual(fd_lint.fix_text("[sad:highest] no"), "[sad:higher] no")
+        self.assertEqual(fd_lint.fix_text("[sad:highest] no"), "[sad] no")
+        self.assertEqual(fd_lint.fix_text("[sad:low] no"), "[sad:0.5] no")
         self.assertEqual(fd_lint.fix_text("[laughter:2] funny"), "[laughter] funny")
         self.assertEqual(fd_lint.fix_text("[groan] Monday"), "Monday")
         self.assertNotIn("error", {l for l, _ in fd_lint.check_line(fd_lint.fix_text('He said "no"; fine...'))})

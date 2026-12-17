@@ -87,13 +87,16 @@ keeps going.
 - **What lands most clearly** in listening tests: whispering, shouting, screaming, excited, surprised,
   angry, sad, bored, hesitant, mumbling, dramatic, flirtatious, disappointed, sarcastic. For everyday
   conversation `[curious]`, `[surprised]` and `[amused]` do most of the work. Soothing, assertive,
-  frustrated and relieved are subtle: raise them a level or let the words do it.
-- **Strength**: `[sad:low]`, `[sad:high]`, `[sad:higher]`, or signs `[sad-]`, `[sad+]`, `[sad++]`, or a
-  number `[sad:1.5]` (useful range 0.5 to 2; above 3 the speech can break up). Start with no level.
-  `[sad:highest]` and `[sad+++]` are being removed from the API: never write them.
+  frustrated and relieved are subtle: let the words do it.
+- **Strength** is a number after the name: `[sad:0.5]` is weaker, `[dramatic:1.5]` stronger. `1` is the
+  emotion's usual strength, the same as no number, and each emotion has its own highest level (2 for
+  dramatic, 1.5 for many, 1 for sad, angry, sarcastic and others: see the docs table). A larger number is
+  brought down to it. Start with no number: each emotion already uses the strength that sounds best.
+- **Only a number works.** A word (`[sad:low]`, `[sad:high]`) ends the session, and the old signs
+  (`[sad+]`, `[sad++]`) are ignored like an unknown name.
 - **Do not combine an emotion and `[laughter]` in one line.** The result is over the top.
-- Some voices take emotions better than others. If a tag does nothing, try another voice before a higher
-  level.
+- Some voices take emotions better than others. If a tag does nothing, try another voice before a larger
+  number.
 
 ## 5. Laughter
 

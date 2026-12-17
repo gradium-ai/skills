@@ -90,8 +90,7 @@ python scripts/lint.py script.json --fix    # also apply the safe repairs to the
 ```
 
 A few mistakes are refused by the API and end the whole session: a reaction at the start of a line, two
-reactions on one word, a tag inside a reaction, a strength on a sound (`[laughter:2]`), a level that does
-not exist or is being removed (`[sad:highest]`), a `speaker` out of range. The linter reports these as errors and everything
+reactions on one word, a tag inside a reaction, a strength on a sound (`[laughter:2]`), a word as an emotion's strength (`[sad:high]`; only a number works, `[sad:0.5]`), a `speaker` out of range. The linter reports these as errors and everything
 that merely sounds bad as warnings. `duplex.py` runs it too and refuses to send a script with errors. When
 an LLM writes the script, pass every line through `lint.fix_text` before sending: writers produce
 malformed markup often enough that an unchecked script will eventually kill a session.

@@ -78,7 +78,7 @@ Refused input (fix the script; a retry fails the same way):
 | --- | --- |
 | `place one [[backchannel]] immediately after a spoken word of the turn` | A `[[reaction]]` at the start of a line, or two on one word. A tag or `<` `>` `~` inside one is refused as well. |
 | `[laughter] takes no scale, got [laughter:2]` | A strength on a sound tag |
-| Error about an emotion's scale | A level that does not exist. The levels are `low`, `high`, `higher` (or `-`, `+`, `++`), or a number up to 5. `highest` and `+++` are being removed: do not use them. |
+| `invalid emotion scale in [sad:high], expected a number from 0 up` | A word as an emotion's strength. Only a number works: `[sad:0.5]`. `1` is the usual strength; a number above the emotion's highest level is brought down with a `log` warning. |
 | `this model takes at most N additional voices` | Too many voices |
 | Error about `speaker_id` | Out of range for the number of voices, or not a number |
 | `Message validation error` | A malformed message |

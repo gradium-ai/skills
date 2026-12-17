@@ -23,8 +23,6 @@ soothing surprised whispering""".split())
 RESET = {"none", "neutral"}
 BURSTS = {"laughter", "breath", "throatclearing", "lipsmack"}
 WEAK_BURSTS = BURSTS - {"laughter"}
-LEVEL_WORDS = {"low", "high", "higher"}
-LEVEL_SIGNS = {"-", "+", "++"}
 MAX_SPEAKERS = 3
 MAX_WORDS = 35  # per line; past about ten seconds of one voice the delivery goes flat
 ROBOTIC = {"ha", "haha", "hah", "hahaha", "heh"}
@@ -65,20 +63,14 @@ def _tag_issue(inner):
         return "warning", f"[{inner}] is not in the emotion list; it is ignored and the line is spoken plainly"
     if name != low:
         return "warning", f"[{inner}] must be lowercase or it is ignored"
-    if signs and signs not in LEVEL_SIGNS:
-        return "error", f"[{inner}]: only -, + and ++ are accepted after an emotion"
+    if signs:
+        return "warning", f"[{inner}]: + and - no longer set a strength and the tag is ignored; write [{low}] or a number, [{low}:1.5]"
     if level:
-        if re.fullmatch(r"[0-9.]+", level):
-            try:
-                value = float(level)
-            except ValueError:
-                return "error", f"[{inner}]: the strength is not a number"
-            if value > 5:
-                return "error", f"[{inner}]: strength goes from 0 to 5"
-            if value > 3 or 0 < value < 0.5:
-                return "warning", f"[{inner}]: below 0.5 is hardly heard and above 3 the speech can break; stay in 0.5 to 2"
-        elif level.lower() not in LEVEL_WORDS:
-            return "error", f"[{inner}]: the levels are low, high and higher"
+        if not re.fullmatch(r"[0-9]*\.?[0-9]+|[0-9]+\.", level):
+            return "error", f"[{inner}]: the strength must be a number, as in [{low}:0.5]; a word ends the session"
+        value = float(level)
+        if value > 2:
+            return "warning", f"[{inner}]: 1 is the usual strength and no emotion goes above 2; it is brought down"
     return None
 
 
@@ -228,16 +220,10 @@ def fix_text(text):
             return "[laughter]"
         if name not in EMOTIONS:
             return " "
-        if signs:
-            return f"[{name}{'++' if signs.startswith('+++') else signs if signs in LEVEL_SIGNS else ''}]"
-        if level:
-            if level.lower() == "highest":
-                level = "higher"
-            elif re.fullmatch(r"[0-9.]+", level):
-                level = f"{min(3.0, max(0.5, float(level))):g}" if level.count(".") < 2 else ""
-            elif level.lower() not in LEVEL_WORDS:
-                level = ""
-            return f"[{name}:{level.lower()}]" if level else f"[{name}]"
+        if level and re.fullmatch(r"[0-9]*\.?[0-9]+|[0-9]+\.", level):
+            return f"[{name}:{min(2.0, float(level)):g}]"
+        if level and level.lower() == "low":
+            return f"[{name}:0.5]"
         return f"[{name}]"
 
     reactions = []
