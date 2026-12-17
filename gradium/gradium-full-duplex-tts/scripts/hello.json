@@ -1,0 +1,13 @@
+{
+  "voices": ["4SZHfMpw-p46Ywgs", "ShNU5dzYbQnT1B5z"],
+  "names": ["Harper", "Nolan"],
+  "config": {"turn_gap": 4, "padding_bonus": -0.75},
+  "lines": [
+    {"speaker": 0, "text": "Okay, so this is our hello world. Two voices, one session, and we can actually hear each other[[mhm]] which is the whole point."},
+    {"speaker": 1, "text": "[surprised] Wait, you can hear me while you're talking?"},
+    {"speaker": 0, "text": "Yep. So if you ever want to jump in, you just-"},
+    {"speaker": 1, "text": "Jump in. Like that."},
+    {"speaker": 0, "text": "[laughter] Exactly like that."},
+    {"speaker": 1, "text": "That's **way** better than taking turns. Hello, world."}
+  ]
+}
