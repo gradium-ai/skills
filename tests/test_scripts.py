@@ -36,6 +36,8 @@ s2s = load("s2s", "gradium/gradium-speech-translation/scripts/s2s.py")
 video = load("video", "pruna/gradium-pruna-video/scripts/voice_video.py")
 grade = load("grade", "pruna/gradium-pruna-video/scripts/grade_render.py")
 validator = load("validator", "scripts/validate_repo.py")
+fd_lint = load("lint", "gradium/gradium-full-duplex-tts/scripts/lint.py")
+fd = load("duplex", "gradium/gradium-full-duplex-tts/scripts/duplex.py")
 orch = load("orchestrator", "live-avatar/heygen/gradium-heygen-live-avatar/scripts/orchestrator.py")
 mm = load("minimax", "fal/gradium-minimax-designed-avatar/scripts/minimax_avatar.py")
 rv_img = load("rv_images", "fal/gradium-recipe-video/scripts/generate_images.py")
@@ -800,6 +802,41 @@ class RecipeVideo(unittest.TestCase):
 
     def test_stt_check_sends_the_language(self):
         self.assertEqual(rv_stt.stt_config("hi")["language"], "hi")
+
+    def test_full_duplex_lint_flags_markup_that_ends_a_session(self):
+        def levels(text):
+            return {level for level, _ in fd_lint.check_line(text)}
+
+        for bad in ("[[oh]] hello there", "then,[[oh wow]][[yes]] it broke", "[laughter:2] funny",
+                    "[sad:highest] no", "[excited+++] wow", "fine **word here"):
+            self.assertIn("error", levels(bad), bad)
+        self.assertEqual(levels("[surprised] Wait, you can hear me?"), set())
+        self.assertEqual(levels("[Happy] yes"), {"warning"})
+
+    def test_full_duplex_fix_repairs_what_is_safe(self):
+        self.assertEqual(fd_lint.fix_text("[[oh]] hello there"), "hello there")
+        self.assertEqual(fd_lint.fix_text("[sad:highest] no"), "[sad:higher] no")
+        self.assertEqual(fd_lint.fix_text("[laughter:2] funny"), "[laughter] funny")
+        self.assertEqual(fd_lint.fix_text("[groan] Monday"), "Monday")
+        self.assertNotIn("error", {l for l, _ in fd_lint.check_line(fd_lint.fix_text('He said "no"; fine...'))})
+
+    def test_full_duplex_hello_script_is_clean(self):
+        path = ROOT / "gradium/gradium-full-duplex-tts/scripts/hello.json"
+        self.assertEqual(fd_lint.check_script(json.loads(path.read_text())), [])
+
+    def test_full_duplex_refuses_a_bad_script_before_connecting(self):
+        with self.assertRaises(fd.Refused):
+            asyncio.run(fd.render(["a", "b"], [(0, "fine"), (1, "[[oh]] hello")], fix=False))
+
+    def test_full_duplex_aligns_words_to_lines_and_reactions(self):
+        lines = [(0, "We can hear each other[[oh wow]] which is the point."), (1, "[laughter] Right.")]
+        words = [{"text": t, "start_s": i * 0.2, "stop_s": i * 0.2 + 0.2, "speaker": s} for i, (t, s) in enumerate(
+            [("We", 0), ("can", 0), ("hear", 0), ("each", 0), ("other", 0), ("oh wow", 1), ("which", 0),
+             ("is", 0), ("the", 0), ("point.", 0), ("[laughter]", 1), ("Right.", 1)])]
+        self.assertTrue(fd.align(words, lines, 2))
+        self.assertEqual([w["text"] for w in words if w.get("reaction")], ["oh wow"])
+        self.assertEqual(words[-1]["line"], 1)
+        self.assertEqual(fd.mix([b"\xff\x7f", b"\xff\x7f"]), b"\xff\x7f")
 
 
 if __name__ == "__main__":
