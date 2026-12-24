@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gradium Pop-up Audiobook"
+  short_description: "Turn a book or PDF into a pop-up audiobook"
+  default_prompt: "Use $gradium-popup-audiobook to turn this PDF into a pop-up audiobook with a voice for every character."

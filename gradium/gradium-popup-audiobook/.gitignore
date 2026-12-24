@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+.env
+out/
+auditions/
+*.pyc
+.DS_Store
+examples/*/audio/
+preview/
+examples/*/sounds/takes/
+.ruff_cache/

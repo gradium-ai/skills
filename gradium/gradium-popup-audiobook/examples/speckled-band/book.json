@@ -1,0 +1,1443 @@
+{
+ "title": "The Speckled Band",
+ "author": "Arthur Conan Doyle",
+ "language": "en",
+ "note": "Abridged from The Adventure of the Speckled Band (1892). Public domain. Text from Wikisource. Background sounds made with OpenAI Sound.",
+ "source": "source.txt",
+ "characters": {
+  "watson": {
+   "name": "Watson",
+   "role": "narrator",
+   "color": "#1CA0FF",
+   "voice": {
+    "id": "x69x43aS-5mVLCX2",
+    "name": "Christian",
+    "brief": "Masculine, middle-aged. Army doctor telling a story. Standard British accent. Warm, loyal, a little shaken. A rounded mid voice at an even pace."
+   },
+   "look": {
+    "height": 1.62,
+    "build": 1.12,
+    "coat": "tweed",
+    "shade": "#c98a3f",
+    "hair": "short",
+    "hairShade": "#8f4a1f",
+    "face": "moustache",
+    "brow": "soft",
+    "accent": "#1f7a8c",
+    "skin": "#f4c79c"
+   }
+  },
+  "holmes": {
+   "name": "Holmes",
+   "color": "#DAFF52",
+   "voice": {
+    "id": "zUCxzrOrugTSis03",
+    "name": "Edwin",
+    "brief": "Masculine, middle-aged. Consulting detective. Standard British accent. Precise, dry, quick. A clear, firm voice with crisp consonants."
+   },
+   "look": {
+    "height": 1.82,
+    "build": 0.86,
+    "coat": "gown",
+    "shade": "#6a35a3",
+    "hair": "swept",
+    "hairShade": "#2b1a33",
+    "face": "clean",
+    "brow": "sharp",
+    "nose": "hawk",
+    "prop": "pipe",
+    "accent": "#ffc23c",
+    "skin": "#f6d6b4"
+   }
+  },
+  "helen": {
+   "name": "Helen Stoner",
+   "color": "#D895FF",
+   "voice": {
+    "id": "7Qu2QSs0IjinH2yU",
+    "name": "Elsie",
+    "brief": "Feminine, thirty. Frightened gentlewoman. Standard British accent. Low, strained, dignified. A soft close voice that tightens when afraid."
+   },
+   "look": {
+    "height": 1.56,
+    "build": 0.92,
+    "coat": "dress",
+    "shade": "#2c2458",
+    "hair": "bun",
+    "hairShade": "#c2541f",
+    "face": "clean",
+    "brow": "worried",
+    "hat": "veil",
+    "accent": "#f29ac0",
+    "skin": "#fbd5bd",
+    "hatShade": "#241a4a"
+   }
+  },
+  "roylott": {
+   "name": "Dr. Roylott",
+   "color": "#FFB592",
+   "voice": {
+    "id": "xrVPRBnJGb0UneII",
+    "name": "Blackspar",
+    "brief": "Masculine, older. Violent country doctor. British accent. Furious, overbearing. A huge gravelly low voice that bursts into shouting."
+   },
+   "look": {
+    "height": 2.06,
+    "build": 1.42,
+    "coat": "frock",
+    "shade": "#23407f",
+    "hair": "wild",
+    "hairShade": "#d9d4dc",
+    "face": "whiskers",
+    "brow": "angry",
+    "hat": "top",
+    "accent": "#ff7a2b",
+    "skin": "#dc9a55",
+    "hatShade": "#1a2650"
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "lady",
+   "title": "The lady in black",
+   "set": "baker-street",
+   "cast": [
+    "watson",
+    "holmes",
+    "helen"
+   ],
+   "config": {
+    "turn_gap": 7,
+    "padding_bonus": -0.5
+   },
+   "lines": [
+    {
+     "who": "watson",
+     "text": "It was early in April in the year eighty three that I woke one morning to find Sherlock Holmes standing, fully dressed, by the side of my bed."
+    },
+    {
+     "who": "holmes",
+     "text": "Very sorry to knock you up, Watson, but it's the common lot this morning."
+    },
+    {
+     "who": "watson",
+     "to": "holmes",
+     "text": "What is it, then? A fire?"
+    },
+    {
+     "who": "holmes",
+     "text": "No, a **client**. It seems that a young lady has arrived in a considerable state of excitement, and insists upon seeing me."
+    },
+    {
+     "who": "watson",
+     "to": "holmes",
+     "text": "My dear fellow, I would not miss it for anything."
+    },
+    {
+     "who": "watson",
+     "text": "A lady dressed in black and heavily veiled, who had been sitting in the window, rose as we entered.",
+     "pause": 1.1
+    },
+    {
+     "who": "holmes",
+     "to": "helen",
+     "text": "Good morning, madam. My name is Sherlock Holmes. Pray draw up to the fire, for I observe that you are shivering."
+    },
+    {
+     "who": "helen",
+     "text": "It is not cold which makes me shiver."
+    },
+    {
+     "who": "holmes",
+     "text": "What, then?"
+    },
+    {
+     "who": "helen",
+     "text": "[afraid] It is fear, Mr. Holmes. It is terror."
+    },
+    {
+     "who": "watson",
+     "text": "She raised her veil as she spoke, and we could see that she was indeed in a pitiable state of agitation."
+    },
+    {
+     "who": "holmes",
+     "text": "[soothing] You must not fear. We shall soon set matters right, I have no doubt. You have come in by train this morning, I see."
+    },
+    {
+     "who": "helen",
+     "text": "[surprised] You know me, then?"
+    },
+    {
+     "who": "holmes",
+     "text": "No, but I observe the second half of a return ticket in the palm of your left glove."
+    },
+    {
+     "who": "watson",
+     "text": "The lady gave a violent start, and stared in bewilderment at my companion."
+    },
+    {
+     "who": "helen",
+     "text": "Sir, I can stand this strain no longer. I shall go mad if it continues."
+    },
+    {
+     "who": "holmes",
+     "text": "I am all attention, madam."
+    },
+    {
+     "who": "helen",
+     "text": "My name is Helen Stoner, and I am living with my stepfather, the last survivor of the Roylotts of Stoke Moran.[[mhm]] My sister died just two years ago."
+    },
+    {
+     "who": "holmes",
+     "text": "Pray be precise as to details."
+    },
+    {
+     "who": "helen",
+     "text": "It was a wild night. The wind was howling outside, and the rain was beating and splashing against the windows. Suddenly there burst forth the wild scream of a terrified woman."
+    },
+    {
+     "who": "holmes",
+     "text": "Indeed."
+    },
+    {
+     "who": "helen",
+     "text": "As I opened my door I seemed to hear a low whistle, and a few moments later a clanging sound, as if a mass of metal had fallen-"
+    },
+    {
+     "who": "holmes",
+     "text": "One moment. Are you **sure** about this whistle and metallic sound? Could you swear to it?"
+    },
+    {
+     "who": "helen",
+     "text": "It is my strong impression that I heard it. She suddenly shrieked out, in a voice which I shall never forget. [screaming] Helen! It was the band! The speckled band!"
+    },
+    {
+     "who": "holmes",
+     "text": "These are very deep waters. But have you told me all?"
+    },
+    {
+     "who": "helen",
+     "text": "[guilty] Yes, all."
+    },
+    {
+     "who": "holmes",
+     "text": "You have **not**. You are screening your stepfather."
+    },
+    {
+     "who": "watson",
+     "text": "Five little livid spots, the marks of four fingers and a thumb, were printed upon the white wrist.",
+     "pause": 0.9
+    },
+    {
+     "who": "holmes",
+     "text": "You have been cruelly used."
+    },
+    {
+     "who": "helen",
+     "text": "[embarrassed] He is a hard man, and perhaps he hardly knows his own strength."
+    },
+    {
+     "who": "holmes",
+     "text": "This is a very deep business, and we have not a moment to lose. You are not averse to this trip, Watson?",
+     "to": "watson"
+    },
+    {
+     "who": "watson",
+     "to": "holmes",
+     "text": "By no means."
+    },
+    {
+     "who": "watson",
+     "text": "She dropped her thick black veil over her face and glided from the room."
+    }
+   ],
+   "cues": {
+    "rise": [
+     5,
+     15
+    ],
+    "veil-up": 10,
+    "start": [
+     14,
+     3
+    ],
+    "storm": 19,
+    "band": [
+     23,
+     21
+    ],
+    "storm-end": 24,
+    "wrist": 27,
+    "veil-down": [
+     32,
+     1
+    ],
+    "leave": [
+     32,
+     10
+    ]
+   },
+   "lead": 2.0,
+   "tail": 2.8,
+   "sounds": [
+    {
+     "sound": "fire",
+     "at": "start",
+     "to": "storm",
+     "until": 2.0,
+     "cut": [
+      24,
+      null
+     ],
+     "level": -24,
+     "muffle": 4500,
+     "fade": [
+      1.5,
+      2.5
+     ],
+     "pan": 0.3
+    },
+    {
+     "sound": "clock",
+     "at": "start",
+     "to": "storm",
+     "until": 1.5,
+     "level": -31,
+     "muffle": 2500,
+     "duck": 1.5,
+     "fade": [
+      1.5,
+      2.5
+     ],
+     "pan": 0.2
+    },
+    {
+     "sound": "street",
+     "at": "start",
+     "to": "storm",
+     "until": 0.5,
+     "cut": [
+      4,
+      null
+     ],
+     "level": -27,
+     "fade": [
+      0.5,
+      2.0
+     ],
+     "muffle": 900,
+     "pan": -0.4
+    },
+    {
+     "sound": "dress",
+     "at": "rise",
+     "cut": [
+      2.2,
+      7.6
+     ],
+     "level": -19,
+     "fade": [
+      0.1,
+      1.0
+     ],
+     "pan": -0.25
+    },
+    {
+     "sound": "dress",
+     "at": "start",
+     "cut": [
+      8.0,
+      9.9
+     ],
+     "level": -17,
+     "fade": [
+      0.05,
+      0.5
+     ],
+     "pan": -0.1
+    },
+    {
+     "sound": "rain",
+     "at": "storm",
+     "shift": -0.3,
+     "to": "storm-end",
+     "until": 1.8,
+     "level": -19,
+     "fade": [
+      3.0,
+      2.6
+     ],
+     "pan": -0.15
+    },
+    {
+     "sound": "wind",
+     "at": "storm",
+     "to": "storm-end",
+     "until": 1.8,
+     "level": -19,
+     "fade": [
+      2.0,
+      2.6
+     ],
+     "pan": 0.15
+    },
+    {
+     "sound": "thunder-far",
+     "at": "storm",
+     "shift": 2.6,
+     "level": -7,
+     "fade": [
+      0.3,
+      3.0
+     ],
+     "pan": -0.3
+    },
+    {
+     "sound": "thunder-near",
+     "at": "storm",
+     "shift": 9.6,
+     "level": -8,
+     "muffle": 1800,
+     "fade": [
+      0.05,
+      3.0
+     ],
+     "pan": -0.2
+    },
+    {
+     "sound": "whistle",
+     "at": [
+      21,
+      12
+     ],
+     "shift": -0.15,
+     "cut": [
+      8.45,
+      10.15
+     ],
+     "speed": 0.6,
+     "level": -2,
+     "muffle": 4000,
+     "fade": [
+      0.1,
+      0.4
+     ],
+     "pan": 0.45
+    },
+    {
+     "sound": "clang",
+     "at": [
+      21,
+      20
+     ],
+     "shift": -0.05,
+     "cut": [
+      2.95,
+      5.6
+     ],
+     "speed": 0.7,
+     "level": -1,
+     "muffle": 6000,
+     "pan": 0.45
+    },
+    {
+     "sound": "thunder-far",
+     "at": "storm",
+     "shift": 24.4,
+     "cut": [
+      1.5,
+      10
+     ],
+     "level": -11,
+     "fade": [
+      0.5,
+      3.0
+     ],
+     "pan": 0.2
+    },
+    {
+     "sound": "thunder-near",
+     "at": "band",
+     "shift": 0.1,
+     "cut": [
+      0,
+      5.6
+     ],
+     "level": -2,
+     "fade": [
+      0.01,
+      3.6
+     ]
+    },
+    {
+     "sound": "fire",
+     "at": "storm-end",
+     "shift": 0.5,
+     "to": "end",
+     "cut": [
+      15,
+      null
+     ],
+     "level": -25,
+     "muffle": 4500,
+     "fade": [
+      2.5,
+      2.4
+     ],
+     "pan": 0.3
+    },
+    {
+     "sound": "clock",
+     "at": "storm-end",
+     "shift": 0.8,
+     "to": "end",
+     "level": -31,
+     "muffle": 2500,
+     "duck": 1.5,
+     "fade": [
+      2.5,
+      2.4
+     ],
+     "pan": 0.2
+    },
+    {
+     "sound": "street",
+     "at": "storm-end",
+     "shift": 2.0,
+     "to": "end",
+     "cut": [
+      4,
+      null
+     ],
+     "level": -27,
+     "fade": [
+      3.0,
+      2.4
+     ],
+     "muffle": 900,
+     "pan": -0.4
+    },
+    {
+     "sound": "dress",
+     "at": "leave",
+     "shift": -0.3,
+     "cut": [
+      2.2,
+      7.0
+     ],
+     "level": -19,
+     "fade": [
+      0.1,
+      2.0
+     ],
+     "pan": -0.35
+    }
+   ]
+  },
+  {
+   "id": "doctor",
+   "title": "The man in the doorway",
+   "set": "doorway",
+   "cast": [
+    "watson",
+    "holmes",
+    "roylott"
+   ],
+   "config": {
+    "turn_gap": 5,
+    "padding_bonus": -0.5
+   },
+   "lines": [
+    {
+     "who": "holmes",
+     "text": "And what do you think of it all, Watson?"
+    },
+    {
+     "who": "watson",
+     "to": "holmes",
+     "text": "It seems to me to be a most dark and sinister business."
+    },
+    {
+     "who": "holmes",
+     "text": "Dark enough and sinister enough. It is precisely for that reason that we are going to Stoke Moran this day. But what in the name of the devil-"
+    },
+    {
+     "who": "watson",
+     "text": "Our door had been suddenly dashed open, and a huge man had framed himself in the aperture. So tall was he that his hat actually brushed the cross bar of the doorway."
+    },
+    {
+     "who": "roylott",
+     "text": "[shouting] Which of you is Holmes?"
+    },
+    {
+     "who": "holmes",
+     "text": "My name, sir, but you have the advantage of me."
+    },
+    {
+     "who": "roylott",
+     "text": "I am Dr. Grimesby Roylott, of Stoke Moran."
+    },
+    {
+     "who": "holmes",
+     "text": "Indeed, doctor. Pray take a seat."
+    },
+    {
+     "who": "roylott",
+     "text": "[angry] I will do nothing of the kind. My stepdaughter has been here. I have **traced** her. What has she been saying to you?"
+    },
+    {
+     "who": "holmes",
+     "text": "It is a little cold for the time of the year."
+    },
+    {
+     "who": "roylott",
+     "text": "[screaming] What has she been **saying** to you?"
+    },
+    {
+     "who": "holmes",
+     "text": "But I have heard that the crocuses promise well."
+    },
+    {
+     "who": "roylott",
+     "text": "You put me off, do you? I know you, you scoundrel! I have heard of you before. You are Holmes, the **meddler**."
+    },
+    {
+     "who": "watson",
+     "text": "My friend smiled."
+    },
+    {
+     "who": "roylott",
+     "text": "Holmes, the **busybody**!"
+    },
+    {
+     "who": "watson",
+     "text": "His smile broadened."
+    },
+    {
+     "who": "roylott",
+     "text": "[shouting] Holmes, the Scotland Yard Jack in office!"
+    },
+    {
+     "who": "holmes",
+     "text": "[laughter] Your conversation is most entertaining. When you go out close the door, for there is a decided draught-"
+    },
+    {
+     "who": "roylott",
+     "text": "I will go when I have said my say. [angry] Don't you dare to meddle with my affairs. I am a **dangerous** man to fall foul of! See here."
+    },
+    {
+     "who": "watson",
+     "text": "He stepped swiftly forward, seized the poker, and bent it into a curve with his huge brown hands."
+    },
+    {
+     "who": "roylott",
+     "text": "[angry] See that you keep yourself out of my grip."
+    },
+    {
+     "who": "watson",
+     "text": "And hurling the twisted poker into the fireplace, he strode out of the room."
+    },
+    {
+     "who": "holmes",
+     "text": "[sarcastic] He seems a very amiable person. [none] I am not quite so bulky, but if he had remained I might have shown him that my grip was not much more feeble than his own.",
+     "to": "watson"
+    },
+    {
+     "who": "watson",
+     "text": "As he spoke he picked up the steel poker, and with a sudden effort straightened it out again."
+    },
+    {
+     "who": "holmes",
+     "text": "Fancy his having the insolence to confound me with the official detective force! And now, Watson, we shall order breakfast.",
+     "to": "watson"
+    }
+   ],
+   "cues": {
+    "burst": [
+     2,
+     24
+    ],
+    "step": 18,
+    "seize": [
+     19,
+     5
+    ],
+    "bend": [
+     19,
+     9
+    ],
+    "hurl": 21,
+    "exit": [
+     21,
+     8
+    ],
+    "pickup": [
+     23,
+     4
+    ],
+    "straighten": [
+     23,
+     13
+    ]
+   },
+   "lead": 1.6,
+   "tail": 2.4,
+   "sounds": [
+    {
+     "sound": "fire",
+     "at": "start",
+     "to": "end",
+     "cut": [
+      10,
+      null
+     ],
+     "level": -23,
+     "muffle": 4500,
+     "fade": [
+      1.2,
+      2.0
+     ],
+     "pan": 0.3
+    },
+    {
+     "sound": "clock",
+     "at": "start",
+     "to": "end",
+     "level": -31,
+     "muffle": 2500,
+     "duck": 1.5,
+     "fade": [
+      1.2,
+      2.0
+     ],
+     "pan": 0.2
+    },
+    {
+     "sound": "street",
+     "at": "start",
+     "to": "end",
+     "level": -30,
+     "fade": [
+      1.0,
+      2.0
+     ],
+     "muffle": 900,
+     "pan": -0.4
+    },
+    {
+     "sound": "door-burst",
+     "at": "burst",
+     "shift": -0.03,
+     "cut": [
+      6.25,
+      8.4
+     ],
+     "level": -3
+    },
+    {
+     "sound": "boots",
+     "at": "burst",
+     "shift": 0.75,
+     "cut": [
+      4.0,
+      6.6
+     ],
+     "level": -7,
+     "fade": [
+      0.01,
+      0.3
+     ]
+    },
+    {
+     "sound": "boots",
+     "at": "step",
+     "cut": [
+      1.95,
+      4.8
+     ],
+     "level": -7,
+     "fade": [
+      0.01,
+      0.3
+     ]
+    },
+    {
+     "sound": "poker-seize",
+     "at": "seize",
+     "shift": 0.1,
+     "cut": [
+      7.85,
+      9.3
+     ],
+     "speed": 0.8,
+     "level": -9,
+     "pan": 0.35
+    },
+    {
+     "sound": "poker-bend",
+     "at": "bend",
+     "cut": [
+      2.9,
+      4.3
+     ],
+     "speed": 0.8,
+     "level": -14,
+     "fade": [
+      0.1,
+      0.3
+     ]
+    },
+    {
+     "sound": "poker-hurl",
+     "at": "hurl",
+     "shift": 1.2,
+     "cut": [
+      6.75,
+      8.6
+     ],
+     "speed": 0.6,
+     "level": -2,
+     "pan": 0.5
+    },
+    {
+     "sound": "clang",
+     "at": "hurl",
+     "shift": 1.18,
+     "cut": [
+      3.05,
+      5.5
+     ],
+     "speed": 1.25,
+     "level": -6,
+     "pan": 0.5
+    },
+    {
+     "sound": "boots",
+     "at": "exit",
+     "shift": -0.1,
+     "cut": [
+      1.95,
+      4.0
+     ],
+     "speed": 1.3,
+     "level": -10,
+     "fade": [
+      0.01,
+      0.2
+     ]
+    },
+    {
+     "sound": "door-slam",
+     "at": "exit",
+     "shift": 1.36,
+     "cut": [
+      5.15,
+      7.4
+     ],
+     "level": -6
+    },
+    {
+     "sound": "poker-seize",
+     "at": "pickup",
+     "shift": 0.1,
+     "cut": [
+      3.75,
+      4.8
+     ],
+     "speed": 0.8,
+     "level": -14,
+     "pan": 0.5
+    },
+    {
+     "sound": "poker-bend",
+     "at": "straighten",
+     "cut": [
+      7.6,
+      8.8
+     ],
+     "speed": 0.8,
+     "level": -13,
+     "fade": [
+      0.1,
+      0.3
+     ],
+     "pan": 0.4
+    }
+   ]
+  },
+  {
+   "id": "vigil",
+   "title": "The dreadful vigil",
+   "set": "stoke-moran",
+   "cast": [
+    "watson",
+    "holmes"
+   ],
+   "looks": {
+    "holmes": {
+     "coat": "frock",
+     "shade": "#4d3a94",
+     "prop": "none"
+    }
+   },
+   "config": {
+    "turn_gap": 10,
+    "padding_bonus": -0.25
+   },
+   "lines": [
+    {
+     "who": "watson",
+     "text": "My companion noiselessly closed the shutters, moved the lamp onto the table, and cast his eyes round the room. Then, creeping up to me, he whispered into my ear."
+    },
+    {
+     "who": "holmes",
+     "text": "[whispering:1.3] The least sound would be fatal to our plans."
+    },
+    {
+     "who": "watson",
+     "text": "I nodded to show that I had heard."
+    },
+    {
+     "who": "holmes",
+     "text": "[whispering:1.3] We must sit without light. He would see it through the ventilator."
+    },
+    {
+     "who": "watson",
+     "text": "I nodded again."
+    },
+    {
+     "who": "holmes",
+     "text": "[whispering:1.3] Do not go to sleep. Your very life may depend upon it. Have your pistol ready in case we should need it."
+    },
+    {
+     "who": "watson",
+     "text": "Then he turned down the lamp, and we were left in darkness."
+    },
+    {
+     "who": "watson",
+     "text": "How shall I ever forget that dreadful vigil? I could not hear a sound, not even the drawing of a breath. The shutters cut off the least ray of light, and we waited in absolute darkness.",
+     "pause": 1.4
+    },
+    {
+     "who": "watson",
+     "text": "Far away we could hear the deep tones of the parish clock. Twelve struck, and one and two and three, and still we sat waiting silently for whatever might befall."
+    },
+    {
+     "who": "watson",
+     "text": "Suddenly there was the momentary gleam of a light up in the direction of the ventilator, which vanished immediately.",
+     "pause": 1.5
+    },
+    {
+     "who": "watson",
+     "text": "Then suddenly another sound became audible, a very gentle, soothing sound, like that of a small jet of steam escaping continually from a kettle."
+    },
+    {
+     "who": "watson",
+     "text": "The instant that we heard it, Holmes sprang from the bed, struck a match, and lashed furiously with his cane at the bell-pull."
+    },
+    {
+     "who": "holmes",
+     "text": "[shouting] You see it, Watson? You see it?"
+    },
+    {
+     "who": "watson",
+     "text": "But I saw nothing. I heard a low, clear whistle. I could see that his face was deadly pale, and filled with horror and loathing."
+    },
+    {
+     "who": "watson",
+     "text": "Then suddenly there broke from the silence of the night the most horrible cry to which I have ever listened."
+    },
+    {
+     "who": "watson",
+     "to": "holmes",
+     "text": "[whispering] What can it mean?"
+    },
+    {
+     "who": "holmes",
+     "text": "It means that it is all **over**. Take your pistol, and we will enter Dr. Roylott's room."
+    },
+    {
+     "who": "watson",
+     "text": "On the wooden chair sat Dr. Grimesby Roylott. Round his brow he had a peculiar yellow band, with brownish speckles. As we entered he made neither sound nor motion.",
+     "pause": 1.2
+    },
+    {
+     "who": "holmes",
+     "text": "[whispering:1.3] The band! The **speckled** band!"
+    },
+    {
+     "who": "watson",
+     "text": "I took a step forward. In an instant his strange headgear began to move, and there reared itself from among his hair the squat diamond-shaped head and puffed neck of a loathsome serpent."
+    },
+    {
+     "who": "holmes",
+     "text": "[dramatic] It is a swamp adder! The deadliest snake in India."
+    },
+    {
+     "who": "holmes",
+     "text": "Violence does, in truth, recoil upon the violent, and the schemer falls into the pit which he digs for another."
+    }
+   ],
+   "cues": {
+    "dark": [
+     6,
+     4
+    ],
+    "gleam": [
+     9,
+     3
+    ],
+    "hiss": [
+     10,
+     2
+    ],
+    "strike": [
+     11,
+     10
+    ],
+    "lash": [
+     11,
+     15
+    ],
+    "cry": [
+     14,
+     3
+    ],
+    "reveal": 17,
+    "rear": [
+     19,
+     9
+    ]
+   },
+   "lead": 2.0,
+   "tail": 4.4,
+   "sounds": [
+    {
+     "sound": "night",
+     "at": "start",
+     "to": [
+      7,
+      8
+     ],
+     "until": 3.2,
+     "cut": [
+      0,
+      72
+     ],
+     "level": -28,
+     "fade": [
+      1.6,
+      6.0
+     ]
+    },
+    {
+     "sound": "lamp",
+     "at": [
+      0,
+      11
+     ],
+     "cut": [
+      4.1,
+      5.4
+     ],
+     "level": -6,
+     "pan": -0.5
+    },
+    {
+     "sound": "lamp",
+     "at": "dark",
+     "shift": -0.1,
+     "cut": [
+      8.35,
+      9.8
+     ],
+     "level": -5,
+     "pan": -0.5
+    },
+    {
+     "sound": "owl",
+     "at": [
+      7,
+      35
+     ],
+     "shift": -0.3,
+     "cut": [
+      0.1,
+      2.4
+     ],
+     "level": -14,
+     "muffle": 3000,
+     "fade": [
+      0.05,
+      0.5
+     ],
+     "pan": -0.6
+    },
+    {
+     "sound": "bell",
+     "at": [
+      8,
+      6
+     ],
+     "shift": -0.1,
+     "cut": [
+      1.0,
+      11.6
+     ],
+     "level": -13,
+     "fade": [
+      0.02,
+      4.0
+     ],
+     "pan": -0.45
+    },
+    {
+     "sound": "lantern",
+     "at": "gleam",
+     "shift": -0.1,
+     "cut": [
+      0.55,
+      1.4
+     ],
+     "level": -8,
+     "muffle": 5000,
+     "pan": 0.6
+    },
+    {
+     "sound": "lantern",
+     "at": "gleam",
+     "shift": 1.5,
+     "cut": [
+      3.3,
+      4.2
+     ],
+     "level": -9,
+     "muffle": 5000,
+     "pan": 0.6
+    },
+    {
+     "sound": "hiss",
+     "at": "hiss",
+     "to": "lash",
+     "until": 0.5,
+     "level": -16,
+     "fade": [
+      2.5,
+      0.4
+     ],
+     "duck": 2.5,
+     "pan": 0.15
+    },
+    {
+     "sound": "match",
+     "at": [
+      11,
+      11
+     ],
+     "cut": [
+      0.2,
+      3.0
+     ],
+     "level": -3,
+     "fade": [
+      0.01,
+      0.8
+     ],
+     "pan": -0.1
+    },
+    {
+     "sound": "cane",
+     "at": "lash",
+     "shift": -0.08,
+     "cut": [
+      0.3,
+      0.95
+     ],
+     "level": -11
+    },
+    {
+     "sound": "cane",
+     "at": "lash",
+     "shift": 0.47,
+     "cut": [
+      1.4,
+      2.05
+     ],
+     "level": -11
+    },
+    {
+     "sound": "cane",
+     "at": "lash",
+     "shift": 1.01,
+     "cut": [
+      2.65,
+      3.3
+     ],
+     "level": -11
+    },
+    {
+     "sound": "cane",
+     "at": "lash",
+     "shift": 1.56,
+     "cut": [
+      4.85,
+      5.5
+     ],
+     "level": -11
+    },
+    {
+     "sound": "cane",
+     "at": "lash",
+     "shift": 2.1,
+     "cut": [
+      6.9,
+      7.55
+     ],
+     "level": -11
+    },
+    {
+     "sound": "whistle",
+     "at": [
+      13,
+      10
+     ],
+     "shift": -0.3,
+     "cut": [
+      8.45,
+      10.15
+     ],
+     "speed": 0.6,
+     "level": -6,
+     "muffle": 4000,
+     "fade": [
+      0.1,
+      0.4
+     ],
+     "pan": 0.6
+    },
+    {
+     "sound": "cry",
+     "at": "cry",
+     "cut": [
+      0.95,
+      2.9
+     ],
+     "speed": 0.93,
+     "level": -5,
+     "muffle": 6000,
+     "fade": [
+      0.2,
+      0.4
+     ],
+     "pan": 0.55
+    },
+    {
+     "sound": "cry",
+     "at": "cry",
+     "shift": 2.5,
+     "cut": [
+      4.1,
+      6.5
+     ],
+     "speed": 0.93,
+     "level": -4,
+     "muffle": 6000,
+     "fade": [
+      0.05,
+      1.6
+     ],
+     "pan": 0.5
+    },
+    {
+     "sound": "door-creak",
+     "at": "reveal",
+     "shift": -2.0,
+     "cut": [
+      5.9,
+      8.4
+     ],
+     "level": -12,
+     "pan": 0.25
+    },
+    {
+     "sound": "night",
+     "at": "reveal",
+     "shift": -1.5,
+     "to": "end",
+     "cut": [
+      20,
+      72
+     ],
+     "level": -29,
+     "fade": [
+      2.5,
+      3.0
+     ]
+    },
+    {
+     "sound": "slither",
+     "at": "rear",
+     "shift": 1.2,
+     "cut": [
+      4.6,
+      9.0
+     ],
+     "level": -15,
+     "pan": 0.45
+    },
+    {
+     "sound": "snake-hiss",
+     "at": [
+      19,
+      31
+     ],
+     "shift": 0.2,
+     "cut": [
+      2.6,
+      3.9
+     ],
+     "level": -8,
+     "fade": [
+      0.05,
+      0.4
+     ],
+     "pan": 0.45
+    },
+    {
+     "sound": "bell",
+     "at": "end",
+     "shift": -4.2,
+     "cut": [
+      7.35,
+      11.55
+     ],
+     "level": -14,
+     "fade": [
+      0.02,
+      2.5
+     ],
+     "pan": -0.45
+    }
+   ]
+  }
+ ],
+ "sounds": {
+  "street": {
+   "seconds": 100,
+   "prompt": "A cobbled London street in 1883, recorded at the kerb in clear detail. Horse-drawn hansom cabs pass one after another with short gaps between them: iron horseshoes clop briskly on the stones, wooden wheels with iron rims rattle and creak, harness jingles, each cab approaching from one side and leaving on the other. Sparrows chirp now and then. No engines, no voices, no music, no bells."
+  },
+  "thunder-far": {
+   "seconds": 14,
+   "prompt": "Distant thunder over the countryside at night: one long deep rolling rumble that starts at 0.5 seconds, swells, and rolls away over ten seconds. Rich low end, wide open sky. No rain, no wind, no music."
+  },
+  "thunder-near": {
+   "seconds": 12,
+   "prompt": "A single violent thunderclap directly overhead: a sharp tearing crack at 0.5 seconds, then a huge deep boom and a long rolling rumble that dies away over ten seconds. Loud, full range recording. No rain, no wind, no music."
+  },
+  "dress": {
+   "seconds": 10,
+   "prompt": "Close-up film foley. A woman in a long heavy silk Victorian dress and petticoats gets up from an armchair and takes seven slow, soft steps across a carpeted wooden floor. The layers of silk rustle and swish with every step, the boards give a little. Clear, close microphone. No voice, no music."
+  },
+  "whistle": {
+   "seconds": 12,
+   "prompt": "A man whistles softly with his lips, one long low breathy note, as if calling a pet. Three times, at 1, 5 and 9 seconds. Close up, quiet room.",
+   "take": 3
+  },
+  "clang": {
+   "seconds": 12,
+   "prompt": "The thick iron door of a heavy old safe swings shut with a deep metallic clang, as if a mass of metal had fallen, and rings for a moment. It happens three separate times, at 1, 5 and 9 seconds. Full, resonant, recorded in an old stone house. No voices, no music."
+  },
+  "door-burst": {
+   "seconds": 10,
+   "prompt": "A heavy panelled wooden door is dashed open with great force and its edge slams into the wall: latch cracks, hinges wrench, one violent bang, a short wooden shudder. It happens twice, at 1 second and at 6 seconds. Close, powerful, indoors in a furnished Victorian room. No voices, no music."
+  },
+  "door-slam": {
+   "seconds": 10,
+   "prompt": "A very angry man slams a heavy panelled wooden door shut behind him: one hard deep bang, the latch snaps, the frame and a window pane rattle for a moment. It happens twice, at 1 second and at 6 seconds. Heard from inside a furnished Victorian sitting room. No voices, no music."
+  },
+  "boots": {
+   "seconds": 9,
+   "prompt": "Film foley. A huge heavy man in tall leather riding boots strides across a wooden floor with a thin rug: ten slow, hard, menacing footsteps at an even pace, one every 0.6 seconds, starting at 0.5 seconds. The floorboards creak under his weight. Close microphone, indoors. No voice, no music."
+  },
+  "poker-seize": {
+   "seconds": 10,
+   "prompt": "Film foley. A heavy wrought-iron fire poker, a metre long, is pulled out of an iron stand: a long rough scrape of iron sliding on iron and a deep dull ringing clank as it comes free. It happens three separate times, at 1, 4 and 7 seconds. Heavy, low pitched. No small objects, no voices, no music."
+  },
+  "poker-bend": {
+   "seconds": 12,
+   "prompt": "A long, slow creak of a rusty iron gate hinge under heavy load, tight and straining. Three times, at 1, 5 and 9 seconds. Close up, dry.",
+   "take": 2
+  },
+  "poker-hurl": {
+   "seconds": 12,
+   "prompt": "Film foley. A long heavy wrought-iron bar is thrown down hard onto a stone hearth: a dull, weighty iron clank, then the bar bounces and clatters end over end against stone two or three times with low ringing notes and rolls to a stop. Solid iron on stone. It happens three separate times, at 1, 5 and 9 seconds. No glass, no coins, no voices, no music."
+  },
+  "lamp": {
+   "seconds": 10,
+   "prompt": "Film foley, close microphone, in a silent bedroom. At 1 second a brass oil lamp with a glass chimney is gently set down on a wooden table, the glass chinking softly. At 5 seconds the small brass wheel that lowers the wick is slowly turned with a few fine squeaky clicks, and the flame flutters and goes out with a soft puff. No voices, no music."
+  },
+  "night": {
+   "seconds": 90,
+   "prompt": "Night wind around an old English country house, recorded in clear detail: a low steady breath of wind in the chimney that rises and sinks slowly, a soft moan under the eaves, and every eight seconds or so a dry creak or tick from old oak beams. Lonely and tense, continuous from the first second to the last. No rain, no insects, no birds, no voices, no music."
+  },
+  "owl": {
+   "seconds": 12,
+   "prompt": "A tawny owl hoots in the dark woods, a clear classic hoo, a pause, then a long quavering hoo-hoo-hoo-hooo. Recorded at a natural distance on a silent night. It calls at 1 second and again at 7 seconds. No insects, no wind, no voices, no music.",
+   "take": 2
+  },
+  "bell": {
+   "seconds": 14,
+   "prompt": "An old church tower clock strikes at night, heard from a distance: a heavy iron clapper hits a big cracked bronze bell, a dull clear strike and a rough fading hum. One stroke at 1 second, 5 seconds and 9 seconds. Real field recording, not music."
+  },
+  "lantern": {
+   "seconds": 10,
+   "prompt": "Film foley. The small tin shutter of an old dark lantern is slid open with a metallic click, and a second later slid shut with another click. It happens twice, at 1 second and at 6 seconds. Clear, close microphone, quiet room. No voices, no music."
+  },
+  "hiss": {
+   "seconds": 24,
+   "prompt": "A very gentle, soothing, continuous hiss, like a small jet of steam escaping steadily from the spout of a kettle in a silent room. Soft, thin and airy, with a slow slight breathing swell that makes it feel alive. It begins at once and never stops. Close microphone. No bubbling, no whistle, no voices, no music."
+  },
+  "match": {
+   "seconds": 8,
+   "prompt": "Lighting a wooden match: one quick scratch, a loud fizzing flare, and the small flame burns. Close up."
+  },
+  "cane": {
+   "seconds": 8,
+   "prompt": "Film foley. A thin flexible walking cane is whipped through the air again and again as fast as a furious man can: each stroke is a sharp airy swish ending in a light stinging crack against a hanging rope and wallpaper. Five strokes, one every half second, starting at 1 second. Thin and quick, never heavy, no axe, no wood chopping. No voices, no music."
+  },
+  "cry": {
+   "seconds": 10,
+   "prompt": "A grown man screams in pain and terror, hoarse and raw, his voice breaking. Twice, at 1 second and at 6 seconds. One man, no crowd, no music.",
+   "take": 2
+  },
+  "door-creak": {
+   "seconds": 10,
+   "prompt": "An old heavy wooden door creaks open slowly in a haunted house. Twice, at 1 second and at 6 seconds."
+  },
+  "fire": {
+   "seconds": 100,
+   "prompt": "A lively coal fire burning in the open grate of a small Victorian fireplace, recorded close up: constant bright crackling, frequent sharp snaps and pops, embers shifting, a soft low flutter of flames underneath. Clear, present and full, the same from the first second to the last. No voices, no music, no wind."
+  },
+  "clock": {
+   "seconds": 30,
+   "prompt": "An old wooden mantel clock with a brass pendulum ticks clearly and evenly, recorded close up: tick, tock, exactly one beat every second, warm woody body, never changing from the first second to the last. No chime, no voices, no music, no other sounds."
+  },
+  "slither": {
+   "seconds": 10,
+   "prompt": "A snake slithers slowly through dry leaves and straw, close up."
+  },
+  "snake-hiss": {
+   "seconds": 10,
+   "prompt": "An angry snake hisses, close up. Three times, at 1, 4 and 7 seconds."
+  },
+  "wind": {
+   "seconds": 50,
+   "prompt": "A wild stormy night heard from inside an old English country house. The wind howls and moans around the chimneys and eaves in long rising gusts. Heavy rain beats and splashes hard against the window panes right beside the listener. Relentless from the first second to the last. No thunder, no voices, no music."
+  },
+  "rain": {
+   "seconds": 50,
+   "prompt": "Heavy rain at night lashing against old window panes, recorded from inside a country house right beside the glass: dense splashing and drumming drops, water running down the pane, a loose sash rattling, and strong gusts of wind that push the rain harder and then ease, a rough breathy roar in the chimney. Unbroken from the first second to the last. No thunder, no whistling tones, no animals, no traffic, no music."
+  }
+ }
+}
