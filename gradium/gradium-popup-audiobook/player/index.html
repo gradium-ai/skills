@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pop-up audiobook</title>
+<link rel="stylesheet" href="./player.css">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js"}}</script>
+</head>
+<body data-state="loading">
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header>
+  <p id="book-title"></p>
+  <nav id="scenes" aria-label="Scenes"></nav>
+</header>
+
+<main>
+  <button id="open" type="button" disabled>Open the book</button>
+  <p id="note"></p>
+</main>
+
+<section id="deck" aria-label="Player">
+  <div id="caption"><p id="who"><i></i><span></span></p><p id="line"></p></div>
+  <canvas id="lanes" role="slider" tabindex="0" aria-label="Position in the scene" aria-valuemin="0"></canvas>
+  <div id="controls">
+    <button id="play" type="button">Play</button>
+    <p id="scene-title"></p>
+    <p id="time"></p>
+  </div>
+</section>
+<audio id="audio" preload="auto"></audio>
+<noscript><p>This player needs JavaScript. The audiobook is also available as a plain audio file.</p></noscript>
+<script type="module" src="./player.js"></script>
+</body>
+</html>

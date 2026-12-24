@@ -8,7 +8,7 @@ agent that reads the `SKILL.md` format.
 Skills are grouped by the tool they drive:
 
 ```text
-gradium/     Gradium voice API: TTS, Full-Duplex TTS, STT, translation, cloning, SDK, docs, migration
+gradium/     Gradium voice API: TTS, Full-Duplex TTS, pop-up audiobooks, STT, translation, cloning, SDK, docs, migration
 pruna/       Gradium voices driving Pruna AI talking-video models
 fal/         Gradium voices with fal.ai: MiniMax lip-sync clips, illustrated recipe videos
 live-avatar/ Gradium voice agents with a live avatar face, one folder per face provider:
@@ -30,6 +30,7 @@ field names, and behavior notes were checked against the live APIs.
 | --- | --- |
 | `gradium-text-to-speech` | Text in, speech out. REST for files, WebSocket for streaming LLM output. Speed, pauses, pronunciation fixes, word timestamps, telephony formats. Ships `tts.py` and the flagship voice catalog. |
 | `gradium-full-duplex-tts` | A script in, a conversation out: two or three voices in one WebSocket session who hear each other, with listener reactions ("mhm"), cut-ins, emotions and laughter. A one-command hello world, a linter that catches the markup that ends a session, writing rules for scripts that sound like people talking, and recipes for podcasts from content, live streaming from an LLM, and captions. Ships `duplex.py`, `lint.py` and a Node hello world. |
+| `gradium-popup-audiobook` | A book, story or PDF in, a pop-up audiobook out: a voice for every character with Full-Duplex TTS, emotion tags, background sound, and paper characters performing the scenes in a 3D pop-up book. Writes an `.m4b` with chapters, a static web player and an `.mp4` to share. Includes a guide to directing voices with emotion tags, a check that every line is the author's wording, take selection, and a finished example. Ships `audiobook.py` and `film.py`; needs `uv` and `ffmpeg`, Chrome for pictures and video, and the Codex CLI for generated background sound. |
 | `gradium-speech-to-text` | Audio in, text out. Batch and realtime, semantic turn-taking for voice agents, keyword boosting so product names come out right, SRT subtitles. Ships `transcribe.py`. |
 | `gradium-speech-translation` | Speech in one language, speech out in another. Dubbing, live interpretation, and re-voicing a recording. Ships `s2s.py`. |
 | `gradium-voice-cloning` | Clone a voice from about ten seconds of audio and manage the voice library. Includes consent guidance. |
@@ -79,7 +80,7 @@ These live in other repositories and are maintained by their authors.
 
 | Folder | Environment variables | Also needs |
 | --- | --- | --- |
-| `gradium/` | `GRADIUM_API_KEY` | Python 3.10+, `requests`, `websockets`; `ffmpeg` recommended |
+| `gradium/` | `GRADIUM_API_KEY` | Python 3.10+, `requests`, `websockets`; `ffmpeg` recommended; `gradium-popup-audiobook` runs with `uv`, uses Chrome for pictures and video, and the Codex CLI for generated background sound |
 | `pruna/` | `GRADIUM_API_KEY`, `PRUNA_API_KEY` | `ffprobe` for media validation; `ffmpeg` for grading renders |
 | `fal/` | `GRADIUM_API_KEY`, `FAL_KEY` | Python 3.10+, `requests`; `ffmpeg` and `ffprobe` for audio preparation and validation; `gradium-recipe-video` uses the Gradium MCP for speech (or `GRADIUM_API_KEY` without it) and needs Chrome or Chromium |
 | `live-avatar/lemonslice/` | `GRADIUM_API_KEY`, `LEMONSLICE_API_KEY`, `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` | A LiveKit project; an LLM via LiveKit Inference or an OpenAI-compatible endpoint |
@@ -156,6 +157,7 @@ One prompt per skill and what comes back.
 | --- | --- | --- |
 | `gradium-text-to-speech` | "Narrate docs/intro.md with a warm Irish voice, slightly slower, as an Opus file." | `intro.ogg` plus word timestamps if you want captions |
 | `gradium-full-duplex-tts` | "Run the Full-Duplex TTS hello world, then make a 45-second two-host conversation about this article." | `mix.wav`, one track per voice, and every word with its time and speaker |
+| `gradium-popup-audiobook` | "Turn chapter 3 of this PDF into a pop-up audiobook, and give me a 30-second clip of the best moment." | `audiobook.m4b`, a web player with a set per scene, pictures of every scene to check, and an MP4 |
 | `gradium-speech-to-text` | "Transcribe call.wav and make sure it spells Gradium and Mbappé right." | A transcript with those names boosted, optionally an SRT |
 | `gradium-speech-translation` | "Dub intro.mp4 into French in the speaker's own voice." | A French audio track in a cloned voice, plus the translated script |
 | `gradium-voice-cloning` | "Clone my voice from sample.wav and use it for the narration." | A permanent `voice_id` after a consent check, wired into TTS |
